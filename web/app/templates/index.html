@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Libros
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Lista de Libros</h2>
+
+    {% if libros %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Páginas</th>
+                    <th>Editorial</th>
+                    <th>ISBN</th>
+                    <th>Costo USD</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for libro in libros %}
+                <tr>
+                    <td>{{ libro.id }}</td>
+                    <td>{{ libro.titulo }}</td>
+                    <td>{{ libro.paginas }}</td>
+                    <td>{{ libro.editorial }}</td>
+                    <td>{{ libro.isbn }}</td>
+                    <td>${{ "%.2f"|format(libro.costo_usd) }}</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <!-- petición GET -->
+                            <a href="/editar/{{ libro.id }}" class="btn btn-warning">Editar</a>
+                            <!-- petición POST -->
+                            <form action="/eliminar/{{ libro.id }}" method="post" onsubmit="return confirm('¿Está seguro de eliminar este libro?');">
+                                <button type="submit" class="btn btn-danger" style="display:inline;">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div>
+            <p>No hay libros registrados.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

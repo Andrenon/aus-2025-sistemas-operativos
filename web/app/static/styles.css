@@ -1,0 +1,7 @@
+/* ajustes básicos, delego el estylo al framework Bootstrap */
+header {
+    margin-top: 20px;
+}
+main {
+    margin: 20px;
+}

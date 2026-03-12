@@ -1,0 +1,50 @@
+# ---------------------------------------------------------
+# ORQUESTADOR DE CONTENEDORES (microservicios)
+# ---------------------------------------------------------
+services:
+  # ---------------------------------------------------------
+  # SERVICIO 1: LA BASE DE DATOS (MongoDB)
+  # ---------------------------------------------------------
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: aus
+      MONGO_INITDB_ROOT_PASSWORD: aus2025
+      MONGO_INITDB_DATABASE: biblioteca
+    volumes:
+      - mongo-data:/data/db # MAPEO DE PERSISTENCIA
+    networks:
+      - network-tp
+    restart: unless-stopped
+
+  # ---------------------------------------------------------
+  # SERVICIO 2: EL SERVIDOR WEB (Aache + wsgi + Flask/Python)
+  # ---------------------------------------------------------
+  web:
+    build: ./web # lee el Dockerfile
+    container_name: web
+    ports:
+      - "8080:80" # MAPEO DE RED
+    depends_on:
+      - mongodb
+    environment:
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_USER: aus
+      MONGO_PASS: aus2025
+      MONGO_DB: biblioteca
+    networks:
+      - network-tp
+    restart: unless-stopped
+
+# ---------------------------------------------------------
+# DEFINICIÓN DE RECURSOS EXTERNOS A LOS SERVICIOS
+# ---------------------------------------------------------
+networks:
+  network-tp:
+    driver: bridge # red interna
+
+volumes:
+  mongo-data: # volumen persistente gestionado por docker
+

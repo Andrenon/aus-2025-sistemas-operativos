@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Editar Libro
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Editar Libro</h2>
+
+    <form action="/editar/{{ id_original }}" method="post">
+        <div><input name="id" placeholder="ID *" value="{{ libro.id }}" type="text" required></div>
+        <div><input name="titulo" placeholder="Título *" value="{{ libro.titulo }}" type="text" required></div>
+        <div><input name="paginas" placeholder="Cantidad de Páginas *" value="{{ libro.paginas }}" type="number" min="1" required></div>
+        <div><input name="editorial" placeholder="Editorial *" value="{{ libro.editorial }}" type="text" required></div>
+        <div><input name="isbn" placeholder="ISBN *" value="{{ libro.isbn }}" type="text" required></div>
+        <div><input name="costo_usd" placeholder="Costo USD *" value="{{ libro.costo_usd }}" type="number" min="0" step="0.01" required></div>
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-success">Actualizar</button>
+        </div>
+    </form>
+    
+</div>
+{% endblock %}
+
